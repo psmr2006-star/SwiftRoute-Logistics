@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Light theme ────────────────────────────────── */
+:root {
+  --color-cream:          #FAFAF7;
+  --color-surface:        #FFFFFF;
+  --color-teal:           #5B9E8F;
+  --color-teal-light:     #D6EFEB;
+  --color-teal-dark:      #3D7A6E;
+  --color-pastel-mint:    #D4EDE8;
+  --color-pastel-peach:   #F9E8DF;
+  --color-pastel-lavender:#EAE0F5;
+  --color-pastel-sky:     #DBE9F8;
+  --color-pastel-amber:   #FDF0D5;
+  --color-pastel-rose:    #FAE0E4;
+  --color-ink:            #1E2D3D;
+  --color-ink-secondary:  #5A6A7A;
+  --color-ink-muted:      #8A9BAB;
+  --color-border:         #E8E4DC;
+  --shadow-card:          0 1px 3px 0 rgba(30,45,61,0.06), 0 1px 2px -1px rgba(30,45,61,0.04);
+  --shadow-card-hover:    0 4px 12px 0 rgba(30,45,61,0.10), 0 2px 4px -2px rgba(30,45,61,0.06);
+
+  /* Icon accent chips — used in KPI cards */
+  --chip-blue-bg:    #DBE9F8; --chip-blue-text:    #1D4ED8;
+  --chip-amber-bg:   #FDF0D5; --chip-amber-text:   #92400E;
+  --chip-teal-bg:    #D6EFEB; --chip-teal-text:    #3D7A6E;
+  --chip-purple-bg:  #EAE0F5; --chip-purple-text:  #6D28D9;
+  --chip-green-bg:   #D1FAE5; --chip-green-text:   #065F46;
+  --chip-red-bg:     #FAE0E4; --chip-red-text:     #B91C1C;
+
+  /* Status badge chips */
+  --badge-pending-bg:    #FDF0D5; --badge-pending-text:    #92400E;
+  --badge-assigned-bg:   #DBE9F8; --badge-assigned-text:   #1E40AF;
+  --badge-pickup-bg:     #EAE0F5; --badge-pickup-text:     #6D28D9;
+  --badge-transit-bg:    #D4EDE8; --badge-transit-text:    #0F766E;
+  --badge-delivered-bg:  #D1FAE5; --badge-delivered-text:  #065F46;
+  --badge-cancelled-bg:  #FAE0E4; --badge-cancelled-text:  #B91C1C;
+}
+
+/* ── Dark theme ─────────────────────────────────── */
+.dark {
+  --color-cream:          #0D1520;
+  --color-surface:        #162032;
+  --color-teal:           #5BBFAD;
+  --color-teal-light:     #0D3530;
+  --color-teal-dark:      #7DD4C4;
+  --color-pastel-mint:    #0D3530;
+  --color-pastel-peach:   #3A1F14;
+  --color-pastel-lavender:#261840;
+  --color-pastel-sky:     #0F2440;
+  --color-pastel-amber:   #382510;
+  --color-pastel-rose:    #3A1020;
+  --color-ink:            #F0F4F8;
+  --color-ink-secondary:  #94A3B8;
+  --color-ink-muted:      #5A7080;
+  --color-border:         rgba(255,255,255,0.07);
+  --shadow-card:          0 0 0 1px rgba(255,255,255,0.06), 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-card-hover:    0 0 0 1px rgba(255,255,255,0.10), 0 6px 20px rgba(0,0,0,0.5);
+
+  /* Icon accent chips — bright enough to read on dark surfaces */
+  --chip-blue-bg:    rgba(59,130,246,0.15);  --chip-blue-text:    #60A5FA;
+  --chip-amber-bg:   rgba(245,158,11,0.15);  --chip-amber-text:   #FCD34D;
+  --chip-teal-bg:    rgba(91,191,173,0.15);  --chip-teal-text:    #5BBFAD;
+  --chip-purple-bg:  rgba(167,139,250,0.15); --chip-purple-text:  #C084FC;
+  --chip-green-bg:   rgba(52,211,153,0.15);  --chip-green-text:   #34D399;
+  --chip-red-bg:     rgba(248,113,113,0.15); --chip-red-text:     #F87171;
+
+  /* Status badge chips — visible on dark cards */
+  --badge-pending-bg:    rgba(251,191,36,0.15);  --badge-pending-text:    #FCD34D;
+  --badge-assigned-bg:   rgba(96,165,250,0.15);  --badge-assigned-text:   #93C5FD;
+  --badge-pickup-bg:     rgba(192,132,252,0.15); --badge-pickup-text:     #D8B4FE;
+  --badge-transit-bg:    rgba(91,191,173,0.15);  --badge-transit-text:    #7DD4C4;
+  --badge-delivered-bg:  rgba(52,211,153,0.15);  --badge-delivered-text:  #6EE7B7;
+  --badge-cancelled-bg:  rgba(248,113,113,0.15); --badge-cancelled-text:  #FCA5A5;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  input, select, textarea {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-teal text-white px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-brand-tealDark transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-[var(--color-surface)] text-ink border border-[var(--color-border)] px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-cream transition-all duration-200 shadow-card;
+  }
+  .input-field {
+    @apply w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-sm text-ink placeholder-ink-muted focus:outline-none focus:ring-2 focus:border-brand-teal transition-all duration-200;
+    --tw-ring-color: color-mix(in srgb, var(--color-teal) 30%, transparent);
+  }
+  .card {
+    @apply bg-[var(--color-surface)] rounded-2xl shadow-card border border-[var(--color-border)] p-6;
+  }
+  .status-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide;
+  }
+}
+
+/* Leaflet z-index fixes */
+.leaflet-pane { z-index: 1 !important; }
+.leaflet-top, .leaflet-bottom { z-index: 2 !important; }

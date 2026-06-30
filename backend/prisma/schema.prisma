@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  AGENT
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  ASSIGNED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id             String   @id @default(uuid())
+  name           String
+  email          String   @unique
+  passwordHash   String
+  phone          String?
+  role           Role     @default(CUSTOMER)
+  createdAt      DateTime @default(now())
+  ordersPlaced   Order[]  @relation("CustomerOrders")
+  ordersAssigned Order[]  @relation("AgentOrders")
+}
+
+model Order {
+  id                 String        @id @default(uuid())
+  customerId         String
+  customer           User          @relation("CustomerOrders", fields: [customerId], references: [id])
+  agentId            String?
+  agent              User?         @relation("AgentOrders", fields: [agentId], references: [id])
+  pickupAddress      String
+  pickupLat          Float
+  pickupLng          Float
+  dropAddress        String
+  dropLat            Float
+  dropLng            Float
+  status             OrderStatus   @default(PENDING)
+  packageDescription String?
+  weightKg           Float?
+  region             String?       // Delhi NCR zone e.g. "Central Delhi"
+  deliveryOtp        String?       // 6-digit OTP for delivery confirmation
+  otpVerified        Boolean       @default(false)
+  cancelReason       String?
+  bundleId           String?       // groups orders in same delivery run
+  bundleSeq          Int?          // delivery sequence within the bundle
+  createdAt          DateTime      @default(now())
+  assignedAt         DateTime?
+  pickedUpAt         DateTime?
+  inTransitAt        DateTime?
+  deliveredAt        DateTime?
+  cancelledAt        DateTime?
+  locationHistory    LocationLog[]
+}
+
+model LocationLog {
+  id         String   @id @default(uuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id])
+  agentId    String
+  lat        Float
+  lng        Float
+  recordedAt DateTime @default(now())
+}

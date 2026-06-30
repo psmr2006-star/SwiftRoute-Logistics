@@ -1,0 +1,36 @@
+# Dev override — hot reload for frontend and backend
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+#
+# Frontend: Vite HMR on http://localhost:3000  (changes reflect instantly)
+# Backend:  nodemon on http://localhost:5000   (restarts on file save)
+# No nginx needed in dev — Vite's built-in proxy handles /api and /socket.io
+
+services:
+  backend:
+    command: sh -c "npx prisma migrate deploy && node prisma/seed.js && npm run dev"
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/prisma:/app/prisma
+      - ./backend/scripts:/app/scripts
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      - VITE_API_URL=http://backend:5000
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.js:/app/vite.config.js
+      - ./frontend/tailwind.config.js:/app/tailwind.config.js
+      - ./frontend/postcss.config.js:/app/postcss.config.js
+
+  nginx:
+    profiles:
+      - prod  # nginx only starts in prod mode, not dev
